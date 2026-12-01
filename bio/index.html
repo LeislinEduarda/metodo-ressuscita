@@ -4,32 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Modelo de Reels — pronto pra você copiar</title>
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XTGK16VC79"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('consent', 'default', {
-    ad_storage: 'granted',
-    analytics_storage: 'granted',
-    ad_user_data: 'granted',
-    ad_personalization: 'granted'
-  });
-  gtag('set', 'linker', { domains: ['lastlink.com'] });
-  gtag('config', 'G-XTGK16VC79');
-</script>
-
-<!-- Microsoft Clarity -->
-<script type="text/javascript">
-  (function(c,l,a,r,i,t,y){
-      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-  })(window, document, "clarity", "script", "vtpfue9s9w");
-</script>
-
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://track.leislin.com.br/b0cvjepfqr.js?"+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','16=GxVbNzEnWzMxSS4zXTokRQRMVF5UTBINTx0DGRYGHw1cEgkdSwgE');</script>
+<!-- End Google Tag Manager -->
 <link rel="preconnect" href="https://lastlink.com">
 <link rel="dns-prefetch" href="//lastlink.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -436,7 +413,7 @@
 
         <div class="price" style="margin-bottom:22px"><small>R$</small>47</div>
 
-        <a href="https://lastlink.com/p/CA7CB0410/checkout-payment/" class="cta" data-btn="final">Quero o meu Modelo de Reels</a>
+        <a href="https://lastlink.com/p/CA7CB0410/checkout-payment/" id="btn-checkout" class="cta" data-btn="final">Quero o meu Modelo de Reels</a>
 
         <ul class="perks">
           <li><span class="ck">✓</span>Acesso imediato</li>
@@ -468,14 +445,6 @@
 </main>
 
 <script>
-  // Tracking dos botões (Pixel + GA4) — mesmo evento do original, com o nome de cada botão
-  document.querySelectorAll('.cta').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      try { if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', { content_name: 'Modelo de Reels', content_ids: ['modelo-reels'], value: 47.00, currency: 'BRL' }); } catch (e) {}
-      try { if (typeof gtag === 'function') gtag('event', 'begin_checkout', { button: btn.dataset.btn, value: 47.00, currency: 'BRL' }); } catch (e) {}
-    });
-  });
-
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
