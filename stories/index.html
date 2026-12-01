@@ -413,7 +413,7 @@
 
         <div class="price" style="margin-bottom:22px"><small>R$</small>47</div>
 
-        <a href="https://lastlink.com/p/CDAB343CB/checkout-payment/" class="cta" data-btn="final">Quero o meu Modelo de Reels</a>
+        <a href="https://lastlink.com/p/CDAB343CB/checkout-payment/" id="btn-checkout" class="cta" data-btn="final">Quero o meu Modelo de Reels</a>
 
         <ul class="perks">
           <li><span class="ck">✓</span>Acesso imediato</li>
@@ -445,14 +445,6 @@
 </main>
 
 <script>
-  // Tracking dos botões (Pixel + GA4) — mesmo evento do original, com o nome de cada botão
-  document.querySelectorAll('.cta').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      try { if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', { content_name: 'Modelo de Reels', content_ids: ['modelo-reels'], value: 47.00, currency: 'BRL' }); } catch (e) {}
-      try { if (typeof gtag === 'function') gtag('event', 'begin_checkout', { button: btn.dataset.btn, value: 47.00, currency: 'BRL' }); } catch (e) {}
-    });
-  });
-
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
