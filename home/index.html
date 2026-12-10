@@ -41,7 +41,14 @@
   .big-line { font-size: clamp(20px, 3vw, 24px); font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; max-width: 560px; margin: 24px auto 0; }
   .chip { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--pink); color: var(--pink); font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; padding: 7px 14px; border-radius: 100px; margin-bottom: 20px; }
   .small { font-size: 13px; color: #555; }
-  .sub-note { font-size: 14.5px; line-height: 1.5; color: #555; max-width: 480px; margin: 0 auto; }
+  /* ===== PERGUNTA + SUBS ===== */
+  .q-title { font-size: clamp(44px, 12.5vw, 70px); line-height: .98; letter-spacing: -0.045em; max-width: 640px; margin: 0 auto 20px; }
+  .q-title .pk { display: inline-block; }
+  .q-sub { font-size: clamp(20px, 5.4vw, 25px); font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; max-width: 540px; margin: 0 auto 14px; }
+  .q-sub strong { font-weight: 800; }
+  .q-note { font-size: clamp(15.5px, 4.1vw, 17px); line-height: 1.55; color: #444; max-width: 500px; margin: 0 auto; }
+  .q-note strong { font-weight: 800; }
+  .grid { margin-top: 32px !important; }
 
   /* ===== MOCKUPS ===== */
   .mock { position: relative; margin: 36px auto 0; width: 100%; }
@@ -60,10 +67,10 @@
   .option { background: var(--white); color: var(--text); border: 2px solid var(--hairline); border-radius: 16px; display: flex; align-items: center; gap: 10px; text-align: left; padding: 14px 12px; min-height: 66px; font-weight: 700; font-size: 15.5px; line-height: 1.25; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
   .option:hover, .option:focus-visible { border-color: var(--pink); background: var(--soft); }
   .option:active { transform: scale(.98); }
-  .option .emoji { font-size: 24px; flex-shrink: 0; }
+  .option .num { flex-shrink: 0; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: var(--pink); font-variant-numeric: tabular-nums; min-width: 20px; }
   .option .arrow { margin-left: auto; color: var(--pink); font-weight: 800; }
   .option > span:nth-child(2) { min-width: 0; }
-  @media (max-width: 420px) { .option { font-size: 14.5px; padding: 12px 10px; gap: 8px; } .option .emoji { font-size: 21px; } .option .arrow { display: none; } }
+  @media (max-width: 420px) { .option { font-size: 14.5px; padding: 12px 10px; gap: 8px; } .option .arrow { display: none; } }
   .other { display: block; width: 100%; max-width: 600px; margin: 12px auto 0; background: transparent; border: 2px dashed var(--pink); border-radius: 16px; padding: 15px; color: var(--text); font-weight: 700; }
   .per { margin-top: 18px; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--pink); }
   @media (max-width: 350px) { .grid { grid-template-columns: 1fr; } }
@@ -86,9 +93,9 @@
   .wait .small { margin-top: 12px; text-align: center; }
 
   /* ===== LOGO (mesma tipografia do arquivo original) ===== */
-  .logo { display: flex; justify-content: center; padding: 34px 22px 0; }
+  .logo { display: flex; justify-content: center; padding: 26px 22px 0; }
   /* As duas linhas começam e terminam no mesmo ponto: o "e" de escola alinha com o "l", e o "a" de da com o ponto */
-  .logo-mark { display: inline-flex; flex-direction: column; align-items: stretch; font-family: Arial, Helvetica, sans-serif; font-weight: 900; color: var(--text); font-size: clamp(60px, 17vw, 88px); white-space: nowrap; }
+  .logo-mark { display: inline-flex; flex-direction: column; align-items: stretch; font-family: Arial, Helvetica, sans-serif; font-weight: 900; color: var(--text); font-size: clamp(40px, 11vw, 48px); white-space: nowrap; }
   .logo-top { font-size: .2068em; letter-spacing: -0.05em; line-height: 1; margin-bottom: .09em; padding-left: .3035em; }
   .logo-name { font-size: 1em; letter-spacing: -0.09em; line-height: .8; }
   .logo-name span { color: var(--pink); }
@@ -110,11 +117,11 @@
 
   <!-- ===================== ESCOLHA DA PROFISSÃO ===================== -->
   <div id="home">
-    <section class="block question" style="padding-top:40px">
+    <section class="block question" style="padding-top:34px">
       <div class="wrap">
-        <h1>Qual é a <span class="pk">tua profissão?</span></h1>
-        <p class="sub" style="margin-top:4px">Eu usei os meus modelos de reels e deixei <strong>50 roteiros prontos pra você gravar sobre o seu trabalho.</strong></p>
-        <p class="sub-note">(Não é roteiro de IA, eu escrevi pra você como eu faria caso tivesse um perfil com a mesma profissão que a sua)</p>
+        <h1 class="q-title">Qual a <span class="pk">sua profissão?</span></h1>
+        <p class="q-sub">Eu escrevi 50 vídeos pra sua profissão e deixei pronto para você <strong>apenas gravar e postar.</strong></p>
+        <p class="q-note">Não foram feitos com IA, eu usei o meu Modelo de Reels pra escrever os 50 vídeos que <strong class="pk">eu mesma faria</strong> se tivesse um perfil com a mesma profissão que a sua.</p>
         <div class="grid" id="choices"></div>
         <button type="button" class="other" id="other">Não encontrei minha profissão →</button>
       </div>
@@ -155,23 +162,23 @@
      ========================================================== */
   const WAITLIST_ENDPOINT = '';
   const professions = [
-    { name: 'Nutricionista',    icon: '🥑', url: 'https://leislin.com.br/modelo-nutricionista' },
-    { name: 'Psicóloga',        icon: '🧠', url: 'https://leislin.com.br/modelo-psicologa' },
-    { name: 'Advogada',         icon: '⚖️', url: 'https://leislin.com.br/modelo-advogada' },
-    { name: 'Médica',           icon: '🩺', url: 'https://leislin.com.br/modelo-medica' },
-    { name: 'Dentista',         icon: '🦷', url: 'https://leislin.com.br/modelo-dentista' },
-    { name: 'Esteticista',      icon: '✨', url: 'https://leislin.com.br/modelo-esteticista' },
-    { name: 'Personal trainer', icon: '🏋️', url: 'https://leislin.com.br/modelo-personal-trainer' },
-    { name: 'Cabeleireira',     icon: '✂️', url: 'https://leislin.com.br/modelo-cabeleireira' },
-    { name: 'Arquiteta',        icon: '🏠', url: 'https://leislin.com.br/modelo-arquiteta' },
-    { name: 'Fisioterapeuta',   icon: '🌿', url: 'https://leislin.com.br/modelo-fisioterapeuta' }
+    { name: 'Nutricionista',    url: 'https://leislin.com.br/modelo-nutricionista' },
+    { name: 'Psicóloga',        url: 'https://leislin.com.br/modelo-psicologa' },
+    { name: 'Advogada',         url: 'https://leislin.com.br/modelo-advogada' },
+    { name: 'Médica',           url: 'https://leislin.com.br/modelo-medica' },
+    { name: 'Dentista',         url: 'https://leislin.com.br/modelo-dentista' },
+    { name: 'Esteticista',      url: 'https://leislin.com.br/modelo-esteticista' },
+    { name: 'Personal trainer', url: 'https://leislin.com.br/modelo-personal-trainer' },
+    { name: 'Cabeleireira',     url: 'https://leislin.com.br/modelo-cabeleireira' },
+    { name: 'Arquiteta',        url: 'https://leislin.com.br/modelo-arquiteta' },
+    { name: 'Fisioterapeuta',   url: 'https://leislin.com.br/modelo-fisioterapeuta' }
   ];
 
   const $ = id => document.getElementById(id);
   for (const p of professions) {
     const a = document.createElement('a');
     a.className = 'option'; a.href = p.url;
-    a.innerHTML = '<span class="emoji">' + p.icon + '</span><span>' + p.name + '</span><span class="arrow">→</span>';
+    a.innerHTML = '<span class="num">' + String(professions.indexOf(p) + 1).padStart(2, '0') + '</span><span>' + p.name + '</span><span class="arrow">→</span>';
     $('choices').append(a);
   }
 
