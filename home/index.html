@@ -66,6 +66,7 @@
   .option .arrow { margin-left: auto; color: var(--pink); font-weight: 800; }
   .option > span:nth-child(2) { min-width: 0; }
   @media (max-width: 420px) { .option { font-size: 14.5px; padding: 12px 10px; gap: 8px; } .option .emoji { font-size: 21px; } .option .arrow { display: none; } }
+  a.other { text-align: center; text-decoration: none; }
   .other { display: block; width: 100%; max-width: 600px; margin: 12px auto 0; background: transparent; border: 2px dashed var(--pink); border-radius: 16px; padding: 15px; color: var(--text); font-weight: 700; }
   .per { margin-top: 18px; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--pink); }
   @media (max-width: 350px) { .grid { grid-template-columns: 1fr; } }
@@ -107,33 +108,12 @@
       <div class="wrap">
         <h1 class="q-title">Eu peguei o meu Modelo de Reels e fiz para tua profissão. <span class="pk">Toca na tua que eu te mostro</span> 👇</h1>
         <div class="grid" id="choices"></div>
-        <button type="button" class="other" id="other">Não encontrei minha profissão →</button>
+        <!-- WhatsApp da Leislin (conferir o número) -->
+        <a class="other" href="https://wa.me/551151997862?text=N%C3%A3o%20achei%20minha%20profiss%C3%A3o%20e%20quero%20ser%20avisado%20quando%20for%20lan%C3%A7ado" target="_blank" rel="noopener">Não encontrei minha profissão →</a>
       </div>
     </section>
   </div>
 
-  <!-- ===================== LISTA DE ESPERA ===================== -->
-  <div id="waiting" hidden>
-    <section class="hero">
-      <div class="wrap">
-        <button type="button" class="back" id="backHome">← Voltar às profissões</button><br>
-        <div class="chip">Ainda não acabou</div>
-        <h1>A tua profissão <span class="pk">também merece aparecer.</span></h1>
-        <p class="sub">Ainda não tenho um modelo específico pra ti? Me conta qual é a tua profissão e entra na lista pra ser avisada assim que ele estiver disponível.</p>
-
-        <form class="wait" id="waitForm">
-          <label for="profession">O que tu faz da vida?</label>
-          <input id="profession" name="profession" required maxlength="120" placeholder="Ex.: Fisioterapeuta">
-          <label for="email">Qual é o teu melhor e-mail?</label>
-          <input id="email" name="email" type="email" required placeholder="teuemail@exemplo.com">
-          <label class="consent"><input type="checkbox" required name="consent" value="yes"> Aceito receber um e-mail sobre a disponibilidade do modelo da minha profissão.</label>
-          <button class="cta" type="submit">Quero ser uma das primeiras a saber</button>
-          <div class="notice" id="formNotice" role="status" hidden></div>
-          <p class="small">Usaremos teu e-mail para avisar sobre o modelo solicitado. Nenhum pagamento necessário.</p>
-        </form>
-      </div>
-    </section>
-  </div>
 
 </main>
 
@@ -141,21 +121,14 @@
   /* ==========================================================
      CONFIGURAÇÃO
      - url: página de cada profissão.
-     - WAITLIST_ENDPOINT: endereço que recebe a lista de espera
-       (POST em JSON: {profession, email, consent}).
      ========================================================== */
-  const WAITLIST_ENDPOINT = '';
   const professions = [
-    { name: 'Nutricionista',    icon: '🥑', url: 'https://leislin.com.br/modelo-nutricionista' },
-    { name: 'Psicóloga',        icon: '🧠', url: 'https://leislin.com.br/modelo-psicologa' },
-    { name: 'Advogada',         icon: '⚖️', url: 'https://leislin.com.br/modelo-advogada' },
-    { name: 'Médica',           icon: '🩺', url: 'https://leislin.com.br/modelo-medica' },
-    { name: 'Dentista',         icon: '🦷', url: 'https://leislin.com.br/modelo-dentista' },
-    { name: 'Esteticista',      icon: '✨', url: 'https://leislin.com.br/modelo-esteticista' },
-    { name: 'Personal trainer', icon: '🏋️', url: 'https://leislin.com.br/modelo-personal-trainer' },
-    { name: 'Cabeleireira',     icon: '✂️', url: 'https://leislin.com.br/modelo-cabeleireira' },
-    { name: 'Arquiteta',        icon: '🏠', url: 'https://leislin.com.br/modelo-arquiteta' },
-    { name: 'Fisioterapeuta',   icon: '🌿', url: 'https://leislin.com.br/modelo-fisioterapeuta' }
+    { name: 'Corretora de imóveis', icon: '🔑', url: 'https://www.leislin.com.br/home/corretora-de-imoveis' },
+    { name: 'Dentista',             icon: '🦷', url: 'https://www.leislin.com.br/home/dentista' },
+    { name: 'Arquiteta',            icon: '🏠', url: 'https://www.leislin.com.br/home/arquitetura' },
+    { name: 'Nutricionista',        icon: '🥑', url: 'https://www.leislin.com.br/home/nutricionista' },
+    { name: 'Personal trainer',     icon: '🏋️', url: 'https://www.leislin.com.br/home/personal' },
+    { name: 'Psicóloga',            icon: '🧠', url: 'https://www.leislin.com.br/home/psicologa' }
   ];
 
   const $ = id => document.getElementById(id);
@@ -165,27 +138,6 @@
     a.innerHTML = '<span class="emoji">' + p.icon + '</span><span>' + p.name + '</span><span class="arrow">→</span>';
     $('choices').append(a);
   }
-
-  function show(id) {
-    for (const s of ['home', 'waiting']) $(s).hidden = s !== id;
-    window.scrollTo(0, 0);
-    const h = $(id).querySelector('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
-  }
-  $('other').onclick = () => show('waiting');
-  $('backHome').onclick = () => show('home');
-
-  $('waitForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    const notice = $('formNotice'); notice.hidden = false;
-    if (!WAITLIST_ENDPOINT) { notice.textContent = 'A lista de espera ainda não está conectada: teu e-mail não foi enviado. Tenta de novo mais tarde.'; return; }
-    const button = e.target.querySelector('button[type=submit]'); button.disabled = true; notice.textContent = 'Enviando…';
-    try {
-      const r = await fetch(WAITLIST_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ profession: $('profession').value.trim(), email: $('email').value.trim(), consent: true }) });
-      if (!r.ok) throw Error();
-      notice.textContent = 'Pronto! Teu pedido foi registrado. Vamos te avisar quando o modelo estiver disponível.'; e.target.reset();
-    } catch { notice.textContent = 'Não conseguimos registrar teu pedido. Tenta novamente.'; }
-    finally { button.disabled = false; }
-  });
 </script>
 
 </body>
